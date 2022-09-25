@@ -130,3 +130,4 @@ Click the + to add a rule.
 Save and apply 
 
 
+Congrats your WireGuard should be setup and working. 

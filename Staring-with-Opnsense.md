@@ -14,14 +14,15 @@ You can find the Mullvad server list [here.](https://mullvad.net/en/servers/)
 Navigate to the server list and select the server you wish to use. I chose a server in Atlanta since my StarLink dish is using a POP in Atlanta.
 
  Example Mullvad server config: 
- (https://user-images.githubusercontent.com/54679918/192128977-625228e0-6084-43bb-ad97-0cbb8bb87588.PNG)
+ 
+![mullvad-atlanta-image](https://user-images.githubusercontent.com/54679918/192128996-bd0afbe9-f808-4486-9553-13ce04e611cf.PNG)
+
 
 In the public key section of the endpoint config add the Mullvad server you have selected's public key. 
 Shared secret key, keep this empty. 
 Allowed IP's: Add "0.0.0.0/0" and the IP address of your mullvad tunnel. 
 To get the IP address of your Mullvad Tunnel run the following command: 
 > "**_curl -sSL https://api.mullvad.net/wg/ -d account=[mullvad-account-number] --data-urlencode pubkey=[mullvad-public-key]_**" 
-![mullvad-atlanta-image]
 
 Input your account number with mullvad and the server you have selected's public key. 
 In the Endpoint Address section add the Public IPV4 of the Mullvad server you selected. 

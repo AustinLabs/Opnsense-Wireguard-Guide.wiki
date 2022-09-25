@@ -47,4 +47,86 @@ Enable the advanced mode as it will be needed for this part.
 Navigate to VPN -> WireGuard -> General
 Click Enable WireGuard box. 
 
+# Interface Assignments
+Navigate to Interfaces -> assignments 
+Add the WireGuard interface and save it. 
+Click on the name of the WireGuard interface. 
+
+* Enable: Enable this
+* Lock: enable this
+* Description: I put mine as "WAN_MULLVAD_ATL"
+* Save it.
+
+# Gateway setup
+Navigate to System -> Gateways and click on the + to add a gateway
+* Name: I named mine "Mullvad_ATL"
+* Interface: "WAN_Mullvad_ATL" 
+* Address Family: IPv4
+* IP address: "1.2.3.4" this is the gateway ip we created in the local config. 
+* Enable the Far Gateway. 
+* Monitor IP: Select a DNS that you are not using, for example use 9.9.9.9
+* Save it. 
+
+#Firewall NAT:
+Navigate to Firewall -> NAT -> Outbound
+Change the firewall type to outbound, save and apply.
+Create a new Rule by clicking the +
+
+* Interface: "WAN_Mullvad_ATL"
+* TCP/IP version: IPv4
+* Protocol: any
+* Source address: I sent mine to a subnet I had created, this can be your LAN net, I put mine as my VPNSubnet net.
+* Source Port: any
+* destination address: any
+* destination port: any
+* Translation / Target: interface address.
+
+Save and apply the new rule. 
+
+# Firewall Rules: 
+## Floating:
+
+Navigate to Firewall -> Rules -> floating and click on the + to add a rule. 
+
+* Action: pass
+* Direction: out
+* TCP/IP version: IPv4
+* protocol: any
+* Source: "WAN_Mullvad_ATL address"
+* Destination: "WAN_Mullvad_ATL net" 
+* Gateway: "Mullvad_ATL"
+
+Save it and apply if needed. 
+
+Click the + to add a second floating rule
+
+* Action: Block
+* Quick: Enable this
+* Interface: WAN
+* Direction: out
+* TCP/IP Version: IPv4
+* protocol: any
+* source: any
+* destination: any
+* enable the advanced options
+* Match local tag: "NO_WAN_EGRESS"
+
+save and apply 
+
+## Subnet Rules:
+navigate to Firewall -> Rules -> VPN subnet (may be lan for you if you do not have VLAN's configured). 
+Click the + to add a rule. 
+* Action: Pass
+* Quick: enable this
+* Interface: VPNSubnet
+* Direction: in
+* TCP/IP version: ipv4
+* protocol: any
+* Source: VPNSubnet net
+* Gateway: Mullvad_ATL
+* Show advanced options:
+* Set local tag: NO_WANN_EGRESS
+
+Save and apply 
+
 

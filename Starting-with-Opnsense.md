@@ -22,7 +22,7 @@ In the public key section of the endpoint config add the Mullvad server you have
 Shared secret key, keep this empty. 
 Allowed IP's: Add "0.0.0.0/0" and the IP address of your mullvad tunnel. 
 To get the IP address of your Mullvad Tunnel run the following command: 
-> "**_curl -sSL https://api.mullvad.net/wg/ -d account=[mullvad-account-number] --data-urlencode pubkey=[mullvad-public-key]_**" 
+> "**_curl -sSL https://api.mullvad.net/wg/ -d account=[mullvad-account-number] --data-urlencode pubkey=[PUBLICKEY_GENERATED_FROM_OPNSENSE]_**" 
 
 Input your account number with mullvad and the server you have selected's public key. 
 In the Endpoint Address section add the Public IPV4 of the Mullvad server you selected. 
@@ -35,8 +35,8 @@ Save your endpoint, you have now successfully created a WireGuard Endpoint
 Navigate to the VPN -> Wireguard -> Local and click + to create a local config. 
 Enable the advanced mode as it will be needed for this part. 
 * Name: name it anything, I named mine "Mullvad_ATL" 
-* Public key: leave empty
-* Private key: leave empty
+* Public key: Generate from OPNSENSE 
+* Private key: GENERATE FROM OPNSENSE
 * Listen port: leave empty
 * MTU: Leave empty
 * DNS server: leave empty
